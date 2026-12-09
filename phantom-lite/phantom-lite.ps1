@@ -100,8 +100,15 @@ $notify.Add_MouseClick({
     if ($e.Button -eq [System.Windows.Forms.MouseButtons]::Left) { Set-Active (-not $script:active) }
 })
 
-Update-Tray $false
 $notify.Visible = $true
+Update-Tray $false
+
+# A one-time startup balloon so the icon is easy to find: Windows 11 drops new
+# tray icons into the hidden-icons overflow (the ^ arrow) by default.
+$notify.BalloonTipTitle = 'Phantom Lite'
+$notify.BalloonTipText = 'Running. Find the dot under the ^ (hidden icons) arrow by the clock; drag it onto the taskbar to keep it visible.'
+$notify.ShowBalloonTip(6000)
+
 [PL]::Trim()
 
 [System.Windows.Forms.Application]::Run()

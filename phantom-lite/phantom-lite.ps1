@@ -100,8 +100,10 @@ $notify.Add_MouseClick({
     if ($e.Button -eq [System.Windows.Forms.MouseButtons]::Left) { Set-Active (-not $script:active) }
 })
 
-$notify.Visible = $true
+# Set the Icon BEFORE making the NotifyIcon visible: a NotifyIcon shown before
+# its Icon is assigned often never appears in the tray.
 Update-Tray $false
+$notify.Visible = $true
 
 # A one-time startup balloon so the icon is easy to find: Windows 11 drops new
 # tray icons into the hidden-icons overflow (the ^ arrow) by default.
